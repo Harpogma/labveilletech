@@ -1,0 +1,4 @@
+{{- /* Hook prévu par hermit-V2 : CSS perso ajoutée après celle du thème */ -}}
+{{- with resources.Get "css/custom.css" | minify | fingerprint }}
+<link rel="stylesheet" media="screen" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}

@@ -1,0 +1,53 @@
+/* ==========================================
+   Navbar en haut de page (au lieu d'en bas)
+   hermit-V2 fixe #site-header en bas sur les articles et pages.
+   ========================================== */
+#site-header {
+  top: 0;
+  bottom: auto;
+  z-index: 10;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45); /* ombre vers le bas (fond d'origine du thème conservé) */
+}
+
+/* Laisse la place à la barre pour qu'elle ne masque pas le début du contenu */
+body:has(#site-header) {
+  padding-top: 3.5em;
+}
+
+/* Le thème masque la barre au scroll en la faisant glisser vers le bas :
+   on la fait glisser vers le haut à la place */
+#site-header.slideOutDown { animation-name: navbarSlideOutUp; }
+#site-header.slideInUp    { animation-name: navbarSlideInDown; }
+
+@keyframes navbarSlideOutUp {
+  from { transform: translateZ(0); }
+  to   { visibility: hidden; transform: translate3d(0, -100%, 0); }
+}
+@keyframes navbarSlideInDown {
+  from { transform: translate3d(0, -100%, 0); visibility: visible; }
+  to   { transform: translateZ(0); }
+}
+
+/* ==========================================
+   Footer collé en bas de l'écran (toujours visible)
+   ========================================== */
+body > #site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.6em 1em;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #494f5c; /* = themeColor : même fond que la page, masque le texte qui passe dessous */
+  box-shadow: none;
+}
+
+/* Laisse la place au footer pour ne pas cacher la fin du contenu */
+body:has(> #site-footer) {
+  padding-bottom: 4em;
+}

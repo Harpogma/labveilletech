@@ -1,0 +1,82 @@
+baseURL = "https://example.org/"
+defaultContentLanguage = "fr"
+locale = "fr-CH"
+title = "Lab Veille Technologique"
+copyright = "Licence MIT"
+enableRobotsTXT = true
+enableEmoji = true
+defaultContentLanguageInSubdir = false
+# Français uniquement : on désactive les autres langues définies par le thème
+disableLanguages = ["en", "it"]
+
+pygmentsCodefences = true
+pygmentsUseClasses = true
+
+# Thème hermit-V2 (branche staging) chargé comme module Hugo (Go modules)
+[module]
+  [[module.imports]]
+    path = "github.com/1bl4z3r/hermit-V2"
+    # On n'importe pas le contenu de démo du thème
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "static"
+      target = "static"
+    [[module.imports.mounts]]
+      source = "i18n"
+      target = "i18n"
+    [[module.imports.mounts]]
+      source = "archetypes"
+      target = "archetypes"
+
+[languages.fr]
+  title = "Lab Veille Technologique"
+  locale = "fr-CH"
+  label = "Français"
+  weight = 1
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  description = "Notes et articles du laboratoire de veille technologique"
+  homeSubtitle = "Veille technologique — HEIG-VD"
+  themeColor = "#494f5c"
+  accentColor = "#018472"
+  footerCopyright = ' <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">Licence MIT</a>'
+  code_copy_button = true
+  homeSubtitlePrinter = true
+  scrollToTop = true
+  shareSocial = false
+  listLayout = ["description", "tags"]
+
+  [params.author]
+    name = "Greg"
+    about = "about"
+
+  [params.dateform]
+    LongDate = "2 Jan 2006"
+    ShortDate = "2 Jan"
+    NumDateShort = "2006-01-02"
+    NumDateLong = "2006-01-02 15:04 -0700"
+
+  [[params.socialLinks]]
+    name = "github"
+    url = "https://github.com/"
+
+[[menus.main]]
+  name = "Articles"
+  url = "posts/"
+  weight = 10
+
+[[menus.main]]
+  name = "À propos"
+  url = "about/"
+  weight = 20
